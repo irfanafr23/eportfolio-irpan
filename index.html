@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Portofolio PPG | Irpan Afriansya | PJOK 006</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#050E1F;color:#fff;overflow-x:hidden}
+:root{--gold:#C9A84C;--gold-light:#E8C96A;--navy:#050E1F;--navy2:#0B1D3A;--navy3:#152D58}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(5,14,31,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,0.12);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--gold);text-decoration:none}
+.nav-brand small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:400;color:rgba(255,255,255,0.4);margin-top:-2px}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:12px;font-weight:500;padding:6px 12px;border-radius:6px;transition:all .2s}
+.nav-links a:hover{color:var(--gold);background:rgba(201,168,76,0.08)}
+.nav-dd{position:relative}
+.nav-dd>a::after{content:' ▾';font-size:9px}
+.dd-menu{display:none;position:absolute;top:calc(100% + 10px);left:0;background:#0B1D3A;border:1px solid rgba(201,168,76,0.15);border-radius:10px;min-width:190px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,0.5)}
+.nav-dd:hover .dd-menu{display:block}
+.dd-menu a{display:block;padding:10px 16px;font-size:12px;color:rgba(255,255,255,0.65);border-bottom:1px solid rgba(255,255,255,0.05);transition:all .2s}
+.dd-menu a:last-child{border:none}
+.dd-menu a:hover{background:rgba(201,168,76,0.1);color:var(--gold)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 380px;padding-top:60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.hero-glow1{position:absolute;top:-100px;left:-100px;width:500px;height:500px;border-radius:50%;background:rgba(201,168,76,0.05);pointer-events:none;filter:blur(60px)}
+.hero-glow2{position:absolute;bottom:-50px;right:100px;width:400px;height:400px;border-radius:50%;background:rgba(21,45,88,0.8);pointer-events:none;filter:blur(80px)}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:60px 48px 60px 56px;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.22);border-radius:24px;padding:6px 16px;width:fit-content;margin-bottom:24px}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.eyebrow-text{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.8px;text-transform:uppercase}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(42px,5vw,64px);font-weight:900;line-height:.98;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 em{color:var(--gold);font-style:italic;font-weight:300}
+.hero-desc{font-size:14px;line-height:1.85;color:rgba(255,255,255,0.45);max-width:440px;margin-bottom:32px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:6px;padding:6px 14px;font-size:11px;font-weight:500;color:rgba(255,255,255,0.55)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:#050E1F;font-size:13px;font-weight:700;padding:13px 28px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.65);font-size:13px;font-weight:500;padding:13px 28px;border-radius:8px;text-decoration:none;transition:all .2s}
+.btn-ghost:hover{border-color:rgba(201,168,76,0.4);color:var(--gold)}
+
+/* HERO PHOTO COLUMN */
+.hero-right{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:40px 32px 40px;border-left:1px solid rgba(201,168,76,0.08);background:rgba(201,168,76,0.02);z-index:2;gap:20px}
+.photo-wrap{position:relative;width:260px}
+.photo-img{width:260px;height:340px;object-fit:cover;object-position:top center;border-radius:20px;border:1px solid rgba(201,168,76,0.25);display:block}
+.photo-shine{position:absolute;top:0;left:0;right:0;height:3px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.photo-corner-tl{position:absolute;top:-10px;left:-10px;width:24px;height:24px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);border-radius:4px 0 0 0}
+.photo-corner-br{position:absolute;bottom:-10px;right:-10px;width:24px;height:24px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);border-radius:0 0 4px 0}
+.photo-badge{background:var(--gold);color:#050E1F;font-size:11px;font-weight:700;padding:8px 20px;border-radius:24px;letter-spacing:.4px;text-transform:uppercase}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.h-stat{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:12px 14px;text-align:center}
+.h-stat-num{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--gold)}
+.h-stat-label{font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;font-weight:500}
+
+/* SIKLUS STRIP */
+.siklus-strip{background:rgba(201,168,76,0.03);border-top:1px solid rgba(201,168,76,0.1);border-bottom:1px solid rgba(201,168,76,0.1);padding:28px 56px}
+.siklus-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.siklus-card{border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:18px;background:rgba(255,255,255,0.02);position:relative;overflow:hidden;transition:all .2s}
+.siklus-card:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.04)}
+.siklus-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.siklus-n{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:6px}
+.siklus-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:5px}
+.siklus-desc{font-size:11px;color:rgba(255,255,255,0.38);line-height:1.6;margin-bottom:10px}
+.siklus-done{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:rgba(201,168,76,0.75)}
+.done-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+/* SECTIONS */
+.section{padding:56px 56px}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(201,168,76,0.65);margin-bottom:8px}
+.sec-title{font-family:'Fraunces',serif;font-size:clamp(26px,3vw,36px);font-weight:700;color:#fff;line-height:1.1;margin-bottom:0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px}
+.sec-link{font-size:12px;color:var(--gold);opacity:.7;text-decoration:none;cursor:pointer;transition:opacity .2s}
+.sec-link:hover{opacity:1}
+.divider{height:1px;background:rgba(201,168,76,0.08);margin:0 56px}
+
+/* ARTEFAK */
+.artefak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.art-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden;text-decoration:none;display:block;transition:all .25s;cursor:pointer}
+.art-card:hover{border-color:rgba(201,168,76,0.3);background:rgba(201,168,76,0.04);transform:translateY(-4px)}
+.art-top{padding:20px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.05);position:relative}
+.art-num{font-family:'Fraunces',serif;font-size:40px;font-weight:900;color:rgba(201,168,76,0.12);line-height:1;margin-bottom:8px}
+.art-siklus{display:inline-block;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.18);color:var(--gold);font-size:9px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
+.art-body{padding:14px 20px 18px}
+.art-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:6px}
+.art-desc{font-size:11px;color:rgba(255,255,255,0.38);line-height:1.65;margin-bottom:14px}
+.art-arrow{font-size:11px;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:4px;opacity:.8}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-text{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.9;margin-bottom:14px}
+.about-quote{border-left:2px solid var(--gold);padding:12px 18px;background:rgba(201,168,76,0.05);border-radius:0 10px 10px 0;font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,0.7);margin-top:20px;line-height:1.6}
+.info-cards{display:flex;flex-direction:column;gap:10px}
+.info-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;transition:all .2s}
+.info-card:hover{border-color:rgba(201,168,76,0.25);background:rgba(201,168,76,0.04);transform:translateX(4px)}
+.info-icon{width:38px;height:38px;border-radius:9px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.info-label{font-size:10px;color:rgba(255,255,255,0.3);font-weight:500;margin-bottom:2px}
+.info-value{font-size:13px;font-weight:600;color:#fff}
+
+/* KOMPETENSI */
+.komp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.komp-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start;transition:all .2s}
+.komp-card:hover{border-color:rgba(201,168,76,0.2);background:rgba(201,168,76,0.03)}
+.komp-icon{width:38px;height:38px;border-radius:9px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;color:rgba(201,168,76,0.8)}
+.komp-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:5px}
+.komp-desc{font-size:11px;color:rgba(255,255,255,0.38);line-height:1.6}
+
+/* GALERI */
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:160px 160px;gap:10px}
+.gal-item{border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);overflow:hidden;position:relative;transition:all .2s;cursor:pointer}
+.gal-item:first-child{grid-row:span 2}
+.gal-item:hover{border-color:rgba(201,168,76,0.3)}
+.gal-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:rgba(255,255,255,0.2)}
+.gal-ph svg{width:24px;height:24px}
+.gal-ph span{font-size:10px}
+.gal-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(5,14,31,0.9));padding:20px 12px 10px;font-size:10px;color:rgba(255,255,255,0.65);font-weight:500;opacity:0;transition:opacity .2s}
+.gal-item:hover .gal-cap{opacity:1}
+.gal-add-btn{display:block;text-align:center;margin-top:18px;color:var(--gold);font-size:13px;font-weight:600;text-decoration:none;opacity:.8;cursor:pointer}
+
+/* FOOTER */
+footer{padding:32px 56px;border-top:1px solid rgba(201,168,76,0.1);display:flex;align-items:flex-start;justify-content:space-between;gap:40px}
+.footer-brand{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.25);line-height:1.7}
+.footer-col h4{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(201,168,76,0.6);margin-bottom:12px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:6px}
+.footer-col ul li a{font-size:12px;color:rgba(255,255,255,0.35);text-decoration:none;transition:color .2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.05);text-align:center;font-size:11px;color:rgba(255,255,255,0.2);padding-bottom:8px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{padding:80px 24px 40px}
+  .siklus-strip{padding:24px}
+  .siklus-row{grid-template-columns:1fr}
+  .section{padding:40px 24px}
+  .divider{margin:0 24px}
+  .artefak-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr}
+  .komp-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal-item:first-child{grid-row:span 1}
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  footer{flex-direction:column;gap:24px;padding:32px 24px}
+}
+
+/* SCROLL ANIMATION */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">
+    PortoPJOK
+    <small>Irpan Afriansya · PJOK 006</small>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Beranda</a>
+    <a href="profile.html">Profil</a>
+    <div class="nav-dd">
+      <a href="#">E-Portofolio 1</a>
+      <div class="dd-menu">
+        <a href="observasi.html">Observasi</a>
+        <a href="modulajar.html">Modul Ajar &amp; RPP</a>
+        <a href="lkpd.html">LKPD</a>
+        <a href="penilaian.html">Penilaian (Lamp. 7 &amp; 8)</a>
+        <a href="modelguru.html">Model Guru</a>
+      </div>
+    </div>
+    <div class="nav-dd">
+      <a href="#">E-Portofolio 2</a>
+      <div class="dd-menu">
+        <a href="refleksi.html">Refleksi Diri</a>
+        <a href="filosofi.html">Filosofi Mengajar</a>
+      </div>
+    </div>
+    <a href="dokumentasi.html">Dokumentasi</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="hero-bg"></div>
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      <span class="eyebrow-text">PPG Calon Guru &middot; Gelombang 1 &middot; 2026</span>
+    </div>
+    <h1>Mendidik<br>dengan <em>Gerak,</em><br>Hati &amp; Ilmu</h1>
+    <p class="hero-desc">
+      E-Portofolio PPL Terbimbing — rekam jejak nyata perjalanan membentuk karakter
+      dan kebugaran generasi emas di SDI Bertingkat Mamajang III, Makassar.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">🏫 SDI Bertingkat Mamajang III</span>
+      <span class="tag">🎓 UNM Makassar</span>
+      <span class="tag">📋 PJOK 006</span>
+      <span class="tag">⚽ UTS PPL Terbimbing</span>
+    </div>
+    <div class="hero-btns">
+      <a href="profile.html" class="btn-gold">Lihat Profil Saya</a>
+      <a href="#artefak" class="btn-ghost">Eksplorasi Artefak ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-wrap">
+      <div class="photo-shine"></div>
+      <div class="photo-corner-tl"></div>
+      <div class="photo-corner-br"></div>
+      <img
+        class="photo-img"
+        src="data:image/jpeg;base64,FOTO_PLACEHOLDER"
+        alt="Irpan Afriansya — Mahasiswa PPG PJOK 006 UNM"
+      />
+    </div>
+    <div class="photo-badge">PJOK 006 &middot; UNM 2026</div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-num">3</div><div class="h-stat-label">Siklus PPL</div></div>
+      <div class="h-stat"><div class="h-stat-num">6+</div><div class="h-stat-label">Artefak</div></div>
+      <div class="h-stat"><div class="h-stat-num">SD</div><div class="h-stat-label">Jenjang Ajar</div></div>
+      <div class="h-stat"><div class="h-stat-num">UNM</div><div class="h-stat-label">LPTK</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIKLUS -->
+<div class="siklus-strip">
+  <div class="siklus-row">
+    <div class="siklus-card reveal">
+      <div class="siklus-n">Siklus 01</div>
+      <div class="siklus-title">Observasi &amp; Perencanaan</div>
+      <div class="siklus-desc">Analisis kebutuhan peserta didik, observasi lingkungan belajar, penyusunan RPP &amp; modul ajar perdana.</div>
+      <div class="siklus-done"><span class="done-dot"></span> Selesai</div>
+    </div>
+    <div class="siklus-card reveal">
+      <div class="siklus-n">Siklus 02</div>
+      <div class="siklus-title">Implementasi &amp; Evaluasi</div>
+      <div class="siklus-desc">Praktik mengajar, penerapan media inovatif, penilaian psikomotorik, kognitif, dan afektif siswa.</div>
+      <div class="siklus-done"><span class="done-dot"></span> Selesai</div>
+    </div>
+    <div class="siklus-card reveal">
+      <div class="siklus-n">Siklus 03</div>
+      <div class="siklus-title">Refleksi &amp; Penyempurnaan</div>
+      <div class="siklus-desc">Perbaikan berdasarkan masukan GP &amp; DPL, penyempurnaan perangkat, refleksi akhir PPL Terbimbing.</div>
+      <div class="siklus-done"><span class="done-dot"></span> Selesai</div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTEFAK -->
+<section class="section" id="artefak">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-label">Rekam Jejak PPL</div>
+      <div class="sec-title">Artefak Pembelajaran</div>
+    </div>
+    <a href="modulajar.html" class="sec-link">Lihat semua →</a>
+  </div>
+  <div class="artefak-grid">
+    <a href="modulajar.html" class="art-card reveal">
+      <div class="art-top"><div class="art-num">01</div><span class="art-siklus">Siklus 1 · 2 · 3</span></div>
+      <div class="art-body">
+        <div class="art-title">Modul Ajar &amp; RPP</div>
+        <div class="art-desc">Rancangan pembelajaran PJOK inovatif sesuai Kurikulum Merdeka dengan analisis konteks, tujuan, kelebihan, kekurangan, dan kajian teori mendalam.</div>
+        <div class="art-arrow">Buka Modul →</div>
+      </div>
+    </a>
+    <a href="lkpd.html" class="art-card reveal">
+      <div class="art-top"><div class="art-num">02</div><span class="art-siklus">Siklus 1 · 2 · 3</span></div>
+      <div class="art-body">
+        <div class="art-title">LKPD &amp; Media Pembelajaran</div>
+        <div class="art-desc">Lembar kerja dan media untuk mengukur dan mendukung capaian psikomotorik, kognitif, serta afektif peserta didik secara komprehensif.</div>
+        <div class="art-arrow">Buka LKPD →</div>
+      </div>
+    </a>
+    <a href="penilaian.html" class="art-card reveal">
+      <div class="art-top"><div class="art-num">03</div><span class="art-siklus">Lamp. 7 &amp; 8</span></div>
+      <div class="art-body">
+        <div class="art-title">Penilaian GP &amp; DPL</div>
+        <div class="art-desc">Instrumen penilaian penyusunan perangkat dan praktik mengajar dari Guru Pamong &amp; Dosen Pembimbing Lapangan selama 3 siklus.</div>
+        <div class="art-arrow">Buka Penilaian →</div>
+      </div>
+    </a>
+    <a href="observasi.html" class="art-card reveal">
+      <div class="art-top"><div class="art-num">04</div><span class="art-siklus">Observasi Awal</span></div>
+      <div class="art-body">
+        <div class="art-title">Hasil Observasi</div>
+        <div class="art-desc">Laporan observasi lingkungan belajar, budaya sekolah, dan karakteristik peserta didik SDI Bertingkat Mamajang III sebagai landasan perencanaan.</div>
+        <div class="art-arrow">Buka Observasi →</div>
+      </div>
+    </a>
+    <a href="modelguru.html" class="art-card reveal">
+      <div class="art-top"><div class="art-num">05</div><span class="art-siklus">Model Guru</span></div>
+      <div class="art-body">
+        <div class="art-title">Model Guru Profesional</div>
+        <div class="art-desc">Misi, kompetensi, dan karakter guru yang dibangun selama PPL menuju guru PJOK yang profesional dan berkarakter Pancasila.</div>
+        <div class="art-arrow">Buka Model →</div>
+      </div>
+    </a>
+    <a href="refleksi.html" class="art-card reveal">
+      <div class="art-top"><div class="art-num">06</div><span class="art-siklus">Refleksi</span></div>
+      <div class="art-body">
+        <div class="art-title">Refleksi &amp; Filosofi Mengajar</div>
+        <div class="art-desc">Jurnal refleksi diri per siklus dan filosofi mengajar yang membentuk keyakinan dan pendekatan saya dalam mendidik generasi emas.</div>
+        <div class="art-arrow">Buka Refleksi →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="section" id="tentang">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="sec-label">Tentang Saya</div>
+      <h2 class="sec-title" style="margin-bottom:20px">Calon Guru PJOK yang Berkomitmen</h2>
+      <p class="about-text">Saya Irpan Afriansya, mahasiswa PPG Calon Guru Gelombang 1 Tahun 2026 dari Universitas Negeri Makassar, Bidang Studi Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK 006).</p>
+      <p class="about-text">Melalui PPL Terbimbing di SDI Bertingkat Mamajang III, saya menuangkan seluruh kompetensi pedagogik, profesional, kepribadian, dan sosial dalam setiap siklus praktik mengajar. E-portofolio ini adalah bukti nyata perjalanan menuju guru yang profesional.</p>
+      <div class="about-quote">"[Masukkan kutipan inspiratif kamu di sini — mencerminkan visi dan semangat sebagai calon guru PJOK profesional]"</div>
+    </div>
+    <div class="info-cards reveal">
+      <div class="info-card">
+        <div class="info-icon">🎓</div>
+        <div><div class="info-label">LPTK</div><div class="info-value">Universitas Negeri Makassar (UNM)</div></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🏫</div>
+        <div><div class="info-label">Sekolah Mitra PPL</div><div class="info-value">SDI Bertingkat Mamajang III</div></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📚</div>
+        <div><div class="info-label">Program</div><div class="info-value">PPG Calon Guru Gelombang 1 / 2026</div></div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">⚽</div>
+        <div><div class="info-label">Bidang Studi</div><div class="info-value">PJOK 006 — Pend. Jasmani, Olahraga &amp; Kesehatan</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KOMPETENSI -->
+<section class="section">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-label">Pendekatan Mengajar</div>
+      <div class="sec-title">Kompetensi &amp; Keunggulan</div>
+    </div>
+  </div>
+  <div class="komp-grid">
+    <div class="komp-card reveal">
+      <div class="komp-icon">🏃</div>
+      <div><div class="komp-name">Aktif &amp; Enerjik</div><div class="komp-desc">Suasana belajar dinamis, terstruktur, dan menyenangkan untuk semua tingkat kemampuan fisik peserta didik.</div></div>
+    </div>
+    <div class="komp-card reveal">
+      <div class="komp-icon">💡</div>
+      <div><div class="komp-name">Pedagogi Inovatif</div><div class="komp-desc">Metode TGfU, pembelajaran berdiferensiasi, dan pendekatan saintifik Kurikulum Merdeka yang berpusat pada siswa.</div></div>
+    </div>
+    <div class="komp-card reveal">
+      <div class="komp-icon">📊</div>
+      <div><div class="komp-name">Evaluasi Reflektif</div><div class="komp-desc">Penilaian autentik yang komprehensif mencakup aspek kognitif, afektif, dan psikomotorik dengan instrumen terukur.</div></div>
+    </div>
+    <div class="komp-card reveal">
+      <div class="komp-icon">🏅</div>
+      <div><div class="komp-name">Karakter &amp; Sportivitas</div><div class="komp-desc">Menanamkan fair play, disiplin, toleransi, dan gotong royong untuk mencetak profil pelajar Pancasila yang tangguh.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALERI -->
+<section class="section" id="dokumentasi">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-label">Galeri</div>
+      <div class="sec-title">Dokumentasi PPL Terbimbing</div>
+    </div>
+    <a href="dokumentasi.html" class="sec-link">Lihat galeri lengkap →</a>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gal-item" style="min-height:330px">
+      <div class="gal-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Foto utama PPL — ganti dengan foto kamu</span>
+        <span style="font-size:9px;opacity:.6">Simpan di folder IMG/foto-ppl.jpg</span>
+      </div>
+      <div class="gal-cap">Praktik Mengajar PJOK — SDI Bertingkat Mamajang III</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Siklus 1</span>
+      </div>
+      <div class="gal-cap">Siklus 1</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Siklus 2</span>
+      </div>
+      <div class="gal-cap">Siklus 2</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Bersama Guru Pamong</span>
+      </div>
+      <div class="gal-cap">Bersama Guru Pamong</div>
+    </div>
+    <div class="gal-item">
+      <div class="gal-ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Bersama DPL</span>
+      </div>
+      <div class="gal-cap">Bersama DPL</div>
+    </div>
+  </div>
+  <a class="gal-add-btn" href="dokumentasi.html">Lihat semua foto dokumentasi →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">PortoPJOK</div>
+    <div class="footer-copy">E-Portofolio PPL Terbimbing · Irpan Afriansya<br>PPG Calon Guru Gelombang 1 Tahun 2026<br>PJOK 006 · Universitas Negeri Makassar</div>
+  </div>
+  <div class="footer-col">
+    <h4>E-Portofolio 1</h4>
+    <ul>
+      <li><a href="observasi.html">Observasi</a></li>
+      <li><a href="modulajar.html">Modul Ajar &amp; RPP</a></li>
+      <li><a href="lkpd.html">LKPD</a></li>
+      <li><a href="penilaian.html">Penilaian (Lamp. 7 &amp; 8)</a></li>
+      <li><a href="modelguru.html">Model Guru</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>E-Portofolio 2</h4>
+    <ul>
+      <li><a href="refleksi.html">Refleksi Diri</a></li>
+      <li><a href="filosofi.html">Filosofi Mengajar</a></li>
+      <li><a href="dokumentasi.html">Dokumentasi</a></li>
+      <li><a href="profile.html">Profil Mahasiswa</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2026 Irpan Afriansya · E-Portofolio PPL Terbimbing PPG · Semua Hak Cipta Dilindungi.</div>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('show'), i*90);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
